@@ -39,9 +39,43 @@ local REMOTE_DEFINITIONS: RemoteCatalog = {
 		direction = "ServerToClient",
 		payload = '(event: "IdleWarning", payload: { secondsUntilKick: number })',
 	},
-	-- Add gameplay remotes here as their Service lands, e.g.
-	-- MixRequest = { name = "MixRequest", kind = "Function", direction = "ClientToServer",
-	--     payload = "(petIdA: string, petIdB: string) -> (ok: boolean, err: string?)" },
+	-- The Mixer's single client entry point. Ids only; same error for forged
+	-- and foreign ids so ids cannot be enumerated.
+	MixRequest = {
+		name = "MixRequest",
+		kind = "Function",
+		direction = "ClientToServer",
+		payload = "(petIdA: string, petIdB: string) -> (ok: boolean, err: string?)",
+	},
+	-- Whole-state pet list to the OWNER after every change (idempotent
+	-- re-render on the client).
+	PetSync = {
+		name = "PetSync",
+		kind = "Event",
+		direction = "ServerToClient",
+		payload = "(pets: { { id, displayName, tier, mutations, generation } })",
+	},
+	-- Hatch reveal card payload to the OWNER.
+	HatchReveal = {
+		name = "HatchReveal",
+		kind = "Event",
+		direction = "ServerToClient",
+		payload = "({ displayName, tier, mutations: {string}, isNewSpecies: boolean })",
+	},
+	-- Server tells the owner to open the two-slot picker (MixerPod touch).
+	OpenMixer = {
+		name = "OpenMixer",
+		kind = "Event",
+		direction = "ServerToClient",
+		payload = "() - client renders picker from its last PetSync state",
+	},
+	-- Server-wide toasts (discoveries, notices).
+	Toast = {
+		name = "Toast",
+		kind = "Event",
+		direction = "ServerToClient",
+		payload = "(text: string)",
+	},
 }
 
 local REMOTES: { [string]: RemoteEvent | RemoteFunction } = {}

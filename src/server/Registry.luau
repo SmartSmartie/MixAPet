@@ -15,6 +15,12 @@ local Services = script.Parent.Services
 --   PlayerData -> Economy -> Plot -> Egg -> Mixer -> Theft -> Analytics -> Session
 local START_ORDER = {
 	"BootService",
+	"AnalyticsService", -- others mark funnel beats; must exist first
+	"SessionService",
+	"WorldService", -- builds the grey-box areas PetService places pets in
+	"PetService",
+	"EggService",
+	"MixerService",
 }
 
 local Registry = {}
@@ -79,11 +85,7 @@ end
 
 -- Copy, so callers cannot unregister a service.
 function Registry.getAll(): { [string]: any }
-	local copy = {}
-	for name, service in runtimeServices do
-		copy[name] = service
-	end
-	return copy
+	return table.clone(runtimeServices)
 end
 
 return Registry
