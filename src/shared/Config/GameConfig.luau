@@ -21,6 +21,11 @@ local GameConfig = {
 	IDLE_DECAY_AFTER_SECONDS = 900,
 	IDLE_DECAY_WINDOW_SECONDS = 900,
 	IDLE_KICK_SECONDS = 3 * 3600,
+	IDLE_KICK_WARNING_SECONDS = 120, -- SessionNotice "IdleWarning" leads the kick by this much
+
+	-- FTUE funnel budgets (Build Plan v1: first hatch < 90 s, first mix < 180 s)
+	FUNNEL_HATCH_BUDGET_SECONDS = 90,
+	FUNNEL_FIRST_MIX_BUDGET_SECONDS = 180,
 
 	-- Mixer timers by parent tier (seconds)
 	MIX_SECONDS_BY_TIER = {
