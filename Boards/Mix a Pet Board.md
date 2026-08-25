@@ -7,8 +7,6 @@ project: "[[Mix a Pet]]"
 
 - [ ] 🟡 **Port reusable modules from Magic Mailroom** (saves ~7.5 d)
 	Registry, RateLimiter, SessionService, OfflineProduction, PlotService, AnalyticsService, Harness. Not PlayerDataService. [[Port reusable modules from Magic Mailroom]]
-- [ ] 🟢 **Put a git remote on the new repo on day one**
-	The last repo never had one. [[Lessons from Magic Mailroom for Mix a Pet]]
 - [ ] 🟡 **Data save: session lock, pet schema, migration versioning** (2 d)
 	MVP system 1 of 14. [[Mix a Pet]]
 - [ ] 🟡 **Plot: 8 pedestal pads (2 lit), Pet Box, income tick, coin pop, plot line** (3 d)
@@ -42,14 +40,12 @@ project: "[[Mix a Pet]]"
 
 ## This Week
 
-- [ ] 🔴 **Week 1: Mixer grey-box** (port batch A, species data, assembler v0 with 2 bodies, Mixer reveal, funnel)
-	The gate for everything else; plan: [[Mix a Pet - Build Plan v1]]. [[Build Mixer prototype grey-box]]
+- [ ] 🔴 **Human phone Play of the grey-box** (picker click-through untested by automation)
+	Code side is done and pushed; see [[Dev Logs/2026-08-25 - Week 1 Mixer grey-box]]. [[Build Mixer prototype grey-box]]
 - [ ] 🔴 **Recruit 5 testers (9-16, phones) and book them for early Week 2**
 	[[Run readability test with 5 testers]]
-- [ ] 🟡 **Housekeeping: git remote + first push; move stray MixAPet.rbxm; /login Claude Code CLI**
-	Last open SETUP.md items. [[Mix a Pet]]
-- [ ] 🔴 **Build Mixer prototype grey-box**
-	Two Studio-primitive bodies, two accessories, recipe table, assembler, reveal. Nothing else. [[Build Mixer prototype grey-box]] [[Mix a Pet]]
+- [ ] 🟢 **Housekeeping: `/login` Claude Code CLI**
+	Last setup leftover (`git rm MixAPet.rbxm` done Aug 25 by OpenCode). [[Mix a Pet]]
 - [ ] 🔴 **Line up 5 testers (9-16, phones)**
 	Needed the day the grey-box is done. [[Run readability test with 5 testers]]
 - [ ] 🟡 **Check "Mix a Pet" name on roblox.com**
@@ -66,6 +62,10 @@ project: "[[Mix a Pet]]"
 
 ## Done
 
+- [x] ~~🔴 **Week 1: Mixer grey-box** (port batch A, species data, assembler v0 with 2 bodies, Mixer reveal, funnel)~~ ✅ Aug 25
+	All code-side exit criteria met: suite 48 green, funnel verified live (Cat+Frog -> Catfro), 9 commits pushed. Human phone Play + testers remain (cards above). [[Dev Logs/2026-08-25 - Week 1 Mixer grey-box]]
+- [x] ~~🟢 **Put a git remote on the new repo on day one**~~ ✅ Aug 25
+	origin = github.com/SmartSmartie/MixAPet (master, 6 commits, pushed, vault included). Verified clean - no ignored files leaked.
 - [x] ~~🔴 **Run the one-time setup in SETUP.md**~~ ✅ Aug 25
 	Executed by local Claude Code, suite 9/9 green; see [[Dev Logs/2026-08-25 - Rojo toolchain setup and first sync]]. Only the git remote remains (card above).
 - [x] ~~🔴 **Decide toolchain: Rojo vs manual Studio sync**~~ ✅ Aug 25
