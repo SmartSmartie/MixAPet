@@ -42,7 +42,8 @@ return function(H)
 
 	H.describe("Remotes", function()
 		H.it("catalog remotes exist under ReplicatedStorage.Remotes", function()
-			local RemoteDefinitions = require((ReplicatedStorage:WaitForChild("Shared") :: Instance).Network.RemoteDefinitions)
+			local RemoteDefinitions =
+				require((ReplicatedStorage:WaitForChild("Shared") :: Instance).Network.RemoteDefinitions)
 			local folder = ReplicatedStorage:FindFirstChild(RemoteDefinitions.FOLDER_NAME)
 			H.notNil(folder, "Remotes folder")
 			for _, def in RemoteDefinitions.getDefinitions() do
@@ -54,7 +55,11 @@ return function(H)
 	H.describe("RarityUtil", function()
 		local RarityUtil = require((ReplicatedStorage:WaitForChild("Shared") :: Instance).Utilities.RarityUtil)
 		H.it("oddsPercent sums to 100", function()
-			local odds = RarityUtil.oddsPercent({ { id = "a", weight = 60 }, { id = "b", weight = 25 }, { id = "c", weight = 15 } })
+			local odds = RarityUtil.oddsPercent({
+				{ id = "a", weight = 60 },
+				{ id = "b", weight = 25 },
+				{ id = "c", weight = 15 },
+			})
 			local sum = 0
 			for _, v in odds do
 				sum += v
@@ -69,7 +74,9 @@ return function(H)
 		end)
 		H.it("never returns nil for a non-empty table", function()
 			for i = 1, 200 do
-				H.notNil(RarityUtil.pickFromArray({ { id = "x", weight = 1 }, { id = "y", weight = 0 } }, Random.new(i)))
+				H.notNil(
+					RarityUtil.pickFromArray({ { id = "x", weight = 1 }, { id = "y", weight = 0 } }, Random.new(i))
+				)
 			end
 		end)
 	end)

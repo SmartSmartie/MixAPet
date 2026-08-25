@@ -10,6 +10,10 @@ local Harness = require(Tests.Harness)
 
 local SPECS = {
 	"SmokeSpec",
+	"RateLimiterSpec",
+	"HybridRecipeSpec",
+	"MutationInheritanceSpec",
+	"FunnelSpec",
 }
 
 return function(): boolean
