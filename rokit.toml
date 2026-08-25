@@ -1,0 +1,7 @@
+# Toolchain pins (Rokit - https://github.com/rojo-rbx/rokit).
+# `rokit install` in this folder installs exactly these versions.
+# Add linters with `rokit add selene` and `rokit add stylua` (they pin the latest release here).
+[tools]
+rojo = "rojo-rbx/rojo@7.6.1"
+selene = "Kampfkarren/selene@0.31.0"
+StyLua = "JohnnyMorganz/StyLua@2.5.2"

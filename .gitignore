@@ -1,0 +1,27 @@
+# Rojo / Studio
+/sourcemap.json
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+/build/
+/roblox.yml
+
+# Editors
+/.idea/
+/.vscode/
+*.bak
+
+# Claude Code per-machine state (.mcp.json and .claude/settings.json ARE tracked - shared config)
+/.claude/settings.local.json
+
+# Obsidian per-machine state (the vault itself IS tracked - it is project knowledge)
+/.obsidian/workspace.json
+/.obsidian/workspace-mobile.json
+/.obsidian/cache/
+
+# obsidian-second-brain skill install (not content)
+/.agents/
+
+# OS
+Thumbs.db
+.DS_Store

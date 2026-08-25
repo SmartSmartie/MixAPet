@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(stylua:*)", "Bash(selene:*)", "Bash(rojo build:*)", "Bash(rojo sourcemap:*)",
+      "Bash(rojo --version)", "Bash(rokit:*)",
+      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git add:*)", "Bash(git commit:*)"
+    ],
+    "deny": ["Bash(git push --force:*)", "Bash(git init:*)", "Bash(rojo serve:*)"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Edit|Write|MultiEdit",
+        "hooks": [ { "type": "command", "command": "stylua src tests" } ] }
+    ]
+  }
+}

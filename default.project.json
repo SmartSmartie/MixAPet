@@ -1,0 +1,21 @@
+{
+  "name": "MixAPet",
+  "globIgnorePaths": ["**/*.md", "**/.gitkeep"],
+  "tree": {
+    "$className": "DataModel",
+
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" }
+    },
+
+    "ServerScriptService": {
+      "Game": { "$path": "src/server" }
+    },
+
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Game": { "$path": "src/client" }
+      }
+    }
+  }
+}
