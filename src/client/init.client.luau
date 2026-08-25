@@ -22,4 +22,7 @@ UserInputService.InputBegan:Connect(function(_input, processed)
 	end
 end)
 
+require(script.Controllers.GreyboxUI).start()
+require(script.Controllers.EggFX).start()
+
 print("[MixAPet] client booted")
