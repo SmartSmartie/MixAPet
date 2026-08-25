@@ -1,0 +1,78 @@
+---
+kanban-plugin: board
+project: "[[Mix a Pet]]"
+---
+
+## Backlog
+
+- [ ] 🟡 **Port reusable modules from Magic Mailroom** (saves ~7.5 d)
+	Registry, RateLimiter, SessionService, OfflineProduction, PlotService, AnalyticsService, Harness. Not PlayerDataService. [[Port reusable modules from Magic Mailroom]]
+- [ ] 🟢 **Put a git remote on the new repo on day one**
+	The last repo never had one. [[Lessons from Magic Mailroom for Mix a Pet]]
+- [ ] 🟡 **Data save: session lock, pet schema, migration versioning** (2 d)
+	MVP system 1 of 14. [[Mix a Pet]]
+- [ ] 🟡 **Plot: 8 pedestal pads (2 lit), Pet Box, income tick, coin pop, plot line** (3 d)
+	[[Mix a Pet]]
+- [ ] 🟡 **Wild egg spawner per zone + grab/carry/return-home** (3 d)
+	Shared with theft. [[Mix a Pet]]
+- [ ] 🟢 **Small egg shop (Basic egg only)** (1 d)
+	[[Mix a Pet]]
+- [ ] 🟡 **Mixer: two-slot picker, recipe table, offline timer, inheritance roll** (4 d)
+	Grows out of the prototype. [[Mix a Pet]]
+- [ ] 🟡 **Egg-only theft + newbie shield + 10-s lock + per-victim cap + kill switch** (3 d)
+	First on the cut list. [[ADR-2026-08-25 - Egg-only theft with kill switch]]
+- [ ] 🟡 **Mobile UI: HUD, inventory, pet card, Index, Mixer, shop, odds panels** (6 d)
+	One card component, one modal frame. [[Mix a Pet]]
+- [ ] 🟡 **Monetization + PolicyService branches + odds display** (3 d)
+	Luck pass shows adjusted odds; serum/Royal Egg have restricted-user alternatives. [[Mix a Pet]]
+- [ ] 🟢 **Discovery toasts + Wanted board** (1 d)
+	[[Mix a Pet]]
+- [ ] 🟢 **Juice: sounds, particles, camera shake, number pops** (2 d)
+	[[Mix a Pet]]
+- [ ] 🟢 **Anti-exploit: server authority, remote rate limits, income sanity** (1 d)
+	[[Mix a Pet]]
+- [ ] 🟡 **Co-Mix** (2 d)
+	Second on the cut list. [[Mix a Pet]]
+- [ ] 🟢 **Test / polish / thumbnail commission** (3 d)
+	Thumbnail is the only budget item (~3-5K Robux). [[Mix a Pet]]
+- [ ] 🟢 **Update 1 content: Rebirth (New Bloodline) + Penguin** (deferred from MVP)
+	[[Mix a Pet]]
+- [ ] 🟢 **Update 2 content: Reef zone, Alien, leaderboards, daily missions** (deferred)
+	[[Mix a Pet]]
+
+## This Week
+
+- [ ] 🔴 **Week 1: Mixer grey-box** (port batch A, species data, assembler v0 with 2 bodies, Mixer reveal, funnel)
+	The gate for everything else; plan: [[Mix a Pet - Build Plan v1]]. [[Build Mixer prototype grey-box]]
+- [ ] 🔴 **Recruit 5 testers (9-16, phones) and book them for early Week 2**
+	[[Run readability test with 5 testers]]
+- [ ] 🟡 **Housekeeping: git remote + first push; move stray MixAPet.rbxm; /login Claude Code CLI**
+	Last open SETUP.md items. [[Mix a Pet]]
+- [ ] 🔴 **Build Mixer prototype grey-box**
+	Two Studio-primitive bodies, two accessories, recipe table, assembler, reveal. Nothing else. [[Build Mixer prototype grey-box]] [[Mix a Pet]]
+- [ ] 🔴 **Line up 5 testers (9-16, phones)**
+	Needed the day the grey-box is done. [[Run readability test with 5 testers]]
+- [ ] 🟡 **Check "Mix a Pet" name on roblox.com**
+	Only unverified checklist item. Fallbacks: Steal a Hybrid, Hatch a Hybrid. [[Check Mix a Pet name on roblox.com]]
+
+## In Progress
+
+
+
+## Waiting On
+
+- [ ] 🟡 **Decide art route for the 8 base bodies**
+	Blocked on the grey-box readability test. [[Decide art route for the 8 base bodies]]
+
+## Done
+
+- [x] ~~🔴 **Run the one-time setup in SETUP.md**~~ ✅ Aug 25
+	Executed by local Claude Code, suite 9/9 green; see [[Dev Logs/2026-08-25 - Rojo toolchain setup and first sync]]. Only the git remote remains (card above).
+- [x] ~~🔴 **Decide toolchain: Rojo vs manual Studio sync**~~ ✅ Aug 25
+	Rojo, one-way; skeleton written. [[ADR-2026-08-25 - Rojo one-way sync, the repo is the source of truth]]
+- [x] ~~🟡 **Mine the Magic Mailroom vault and repo for reusable knowledge**~~ ✅ Aug 25
+	30 notes + 5 synthesis notes carried into Knowledge/. [[Magic Mailroom]]
+- [x] ~~🔴 **Pick the game: run the master prompt twice, compare, merge**~~ ✅ Aug 25
+	Mix a Pet won both runs (85, 86). Design v2 locked. [[Mix a Pet - Design Document v2]]
+- [x] ~~🔴 **Decide theft and hybrid model**~~ ✅ Aug 25
+	[[ADR-2026-08-25 - Egg-only theft with kill switch]] [[ADR-2026-08-25 - Deterministic hybrids with inherited mutations]]
