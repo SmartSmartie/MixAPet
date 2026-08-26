@@ -14,6 +14,8 @@ local SPECS = {
 	"HybridRecipeSpec",
 	"MutationInheritanceSpec",
 	"FunnelSpec",
+	"DataSpec",
+	"EconomySpec",
 }
 
 return function(): boolean
