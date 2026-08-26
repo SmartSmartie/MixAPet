@@ -44,9 +44,24 @@ local GameConfig = {
 	MAX_STEALS_PER_VICTIM_PER_HOUR = 3,
 	PLOT_SHIELD_SECONDS = 60,
 
-	-- Save
-	SAVE_VERSION = 1,
+	-- Save (the schema version lives in server Data/ProfileSchema - ONE authority)
 	AUTO_SAVE_INTERVAL = 300,
+
+	-- Economy: income per second by tier (~x5 per tier, design doc s6)
+	INCOME_PER_SECOND_BY_TIER = {
+		Common = 1,
+		Uncommon = 5,
+		Rare = 25,
+		Epic = 125,
+		Legendary = 625,
+		Mythic = 3125,
+	},
+
+	-- Eggs
+	BASIC_EGG_PRICE = 25,
+	WILD_EGG_MAX = 4, -- concurrent wild eggs in the Meadow
+	WILD_EGG_SPAWN_SECONDS = 12,
+	STARTER_HATCH_SECONDS = 5,
 }
 
 return GameConfig
