@@ -263,6 +263,11 @@ function GreyboxUI.start()
 	screen = Instance.new("ScreenGui")
 	screen.Name = "GreyboxUI"
 	screen.ResetOnSpawn = false
+	-- Explicit, not default: under Global z-indexing the popup frames
+	-- (ZIndex 5/10) sort ABOVE their own child labels (ZIndex 1) - the
+	-- "black box with no text" bug. Sibling mode keeps children above
+	-- their parent regardless of ZIndex.
+	screen.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	screen.Parent = playerGui
 
 	toastColumn = Instance.new("Frame")
