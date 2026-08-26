@@ -150,7 +150,9 @@ local function buildArea(index: number, parent: Instance): Area
 	for _, pad in { eggPad :: BasePart, mixerPod :: BasePart, shopPad :: BasePart } do
 		local gui = Instance.new("BillboardGui")
 		gui.Size = UDim2.fromScale(10, 2.6)
-		gui.StudsOffsetWorldSpace = Vector3.new(0, 4, 0)
+		-- The Mixer pod is a 4-stud-radius cylinder; a +4 sign sat half
+		-- inside it. Flat pads get headroom too.
+		gui.StudsOffsetWorldSpace = Vector3.new(0, if pad == mixerPod then 7 else 5.5, 0)
 		gui.MaxDistance = 60
 		local label = Instance.new("TextLabel")
 		label.Size = UDim2.fromScale(1, 1)
@@ -207,7 +209,9 @@ function WorldService.restylePedestals(area: Area, pedestalsUnlocked: number)
 			local gui = Instance.new("BillboardGui")
 			gui.Name = "PriceTag"
 			gui.Size = UDim2.fromScale(4, 1)
-			gui.StudsOffsetWorldSpace = Vector3.new(0, 2.2, 0)
+			-- Well clear of the disc and any pet standing on it (tags at 2.2
+			-- read as "in the ground" from a phone camera angle).
+			gui.StudsOffsetWorldSpace = Vector3.new(0, 5, 0)
 			gui.MaxDistance = 50
 			local label = Instance.new("TextLabel")
 			label.Name = "Label"
