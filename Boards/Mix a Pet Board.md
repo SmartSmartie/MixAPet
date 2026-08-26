@@ -7,14 +7,6 @@ project: "[[Mix a Pet]]"
 
 - [ ] 🟡 **Port reusable modules from Magic Mailroom** (saves ~7.5 d)
 	Registry, RateLimiter, SessionService, OfflineProduction, PlotService, AnalyticsService, Harness. Not PlayerDataService. [[Port reusable modules from Magic Mailroom]]
-- [ ] 🟡 **Data save: session lock, pet schema, migration versioning** (2 d)
-	MVP system 1 of 14. [[Mix a Pet]]
-- [ ] 🟡 **Plot: 8 pedestal pads (2 lit), Pet Box, income tick, coin pop, plot line** (3 d)
-	[[Mix a Pet]]
-- [ ] 🟡 **Wild egg spawner per zone + grab/carry/return-home** (3 d)
-	Shared with theft. [[Mix a Pet]]
-- [ ] 🟢 **Small egg shop (Basic egg only)** (1 d)
-	[[Mix a Pet]]
 - [ ] 🟡 **Mixer: two-slot picker, recipe table, offline timer, inheritance roll** (4 d)
 	Grows out of the prototype. [[Mix a Pet]]
 - [ ] 🟡 **Egg-only theft + newbie shield + 10-s lock + per-victim cap + kill switch** (3 d)
@@ -62,6 +54,8 @@ project: "[[Mix a Pet]]"
 
 ## Done
 
+- [x] ~~🟡 **Week 2 (model-agnostic slice): data layer + plot loop + wild eggs + shop**~~ ✅ Aug 25
+	Session-locked profile layer (66 specs green), persistent pets/coins, priced pedestals, wild-egg carry, Basic shop with odds card. Gate-frozen work untouched (art, theft). [[Dev Logs/2026-08-25 - Week 2 data layer and plot loop]]
 - [x] ~~🔴 **Week 1: Mixer grey-box** (port batch A, species data, assembler v0 with 2 bodies, Mixer reveal, funnel)~~ ✅ Aug 25
 	All code-side exit criteria met: suite 48 green, funnel verified live (Cat+Frog -> Catfro), 9 commits pushed. Human phone Play + testers remain (cards above). [[Dev Logs/2026-08-25 - Week 1 Mixer grey-box]]
 - [x] ~~🟢 **Put a git remote on the new repo on day one**~~ ✅ Aug 25
