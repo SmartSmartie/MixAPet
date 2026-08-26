@@ -17,8 +17,10 @@ local START_ORDER = {
 	"BootService",
 	"AnalyticsService", -- others mark funnel beats; must exist first
 	"SessionService",
+	"DataService", -- profiles load before anything reads them
 	"WorldService", -- builds the grey-box areas PetService places pets in
 	"PetService",
+	"EconomyService",
 	"EggService",
 	"MixerService",
 }

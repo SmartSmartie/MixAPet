@@ -12,7 +12,14 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local RemoteDefinitions = require(Shared.Network.RemoteDefinitions)
 local Tiers = require(Shared.Data.Tiers)
 
-type PetEntry = { id: string, displayName: string, tier: string, mutations: { string }, generation: number }
+type PetEntry = {
+	id: string,
+	displayName: string,
+	tier: string,
+	mutations: { string },
+	generation: number,
+	inBox: boolean?,
+}
 
 local GreyboxUI = {}
 
@@ -188,7 +195,8 @@ local function openPicker()
 		row.TextScaled = true
 		row.TextColor3 = Tiers.COLOR[pet.tier] or Color3.new(1, 1, 1)
 		local mutationSuffix = if #pet.mutations > 0 then " (" .. table.concat(pet.mutations, " ") .. ")" else ""
-		row.Text = pet.displayName .. mutationSuffix
+		local boxSuffix = if pet.inBox then " [Box]" else ""
+		row.Text = pet.displayName .. mutationSuffix .. boxSuffix
 		local rowCorner = Instance.new("UICorner")
 		rowCorner.CornerRadius = UDim.new(0, 8)
 		rowCorner.Parent = row
@@ -265,7 +273,29 @@ function GreyboxUI.start()
 	layout.Padding = UDim.new(0, 4)
 	layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 	layout.Parent = toastColumn
-	toastColumn.Parent = screen;
+	toastColumn.Parent = screen
+
+	-- Coins HUD: reads the replicated "Coins" player attribute - the server
+	-- writes it, nothing to request.
+	local coinsLabel = Instance.new("TextLabel")
+	coinsLabel.Size = UDim2.fromOffset(160, 40)
+	coinsLabel.Position = UDim2.fromOffset(12, 12)
+	coinsLabel.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
+	coinsLabel.BackgroundTransparency = 0.2
+	coinsLabel.Font = Enum.Font.FredokaOne
+	coinsLabel.TextScaled = true
+	coinsLabel.TextColor3 = Color3.fromRGB(255, 224, 120)
+	coinsLabel.TextStrokeTransparency = 0.2
+	local coinsCorner = Instance.new("UICorner")
+	coinsCorner.CornerRadius = UDim.new(0, 10)
+	coinsCorner.Parent = coinsLabel
+	local player = Players.LocalPlayer
+	local function refreshCoins()
+		coinsLabel.Text = `$ {tostring(player:GetAttribute("Coins") or 0)}`
+	end
+	refreshCoins()
+	player:GetAttributeChangedSignal("Coins"):Connect(refreshCoins)
+	coinsLabel.Parent = screen;
 
 	(RemoteDefinitions.getRemote("PetSync") :: RemoteEvent).OnClientEvent:Connect(function(payload: { PetEntry })
 		pets = payload
