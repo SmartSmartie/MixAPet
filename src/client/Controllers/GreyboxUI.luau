@@ -70,7 +70,11 @@ local function showReveal(payload: { displayName: string, tier: string, mutation
 	end
 	local card = Instance.new("Frame")
 	card.Size = UDim2.fromOffset(300, 170)
-	card.Position = UDim2.new(0.5, -150, 0.35, 0)
+	card.AnchorPoint = Vector2.new(0.5, 0)
+	card.Position = UDim2.fromScale(0.5, 0.3)
+	-- The picker draws OVER the card (higher ZIndex): a reveal landing while
+	-- the picker is open must not bury the thing the player is touching.
+	card.ZIndex = 5
 	card.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, 14)
@@ -121,8 +125,17 @@ end
 local function openPicker()
 	closePicker()
 	local frame = Instance.new("Frame")
-	frame.Size = UDim2.fromOffset(320, 380)
-	frame.Position = UDim2.new(0.5, -160, 0.5, -190)
+	-- Scale height with the viewport (a fixed 380 px clipped the MIX button
+	-- clean off an iPhone's 361 px landscape viewport - device-sim finding);
+	-- the constraint keeps it card-sized on desktop.
+	frame.Size = UDim2.new(0, 320, 0.92, 0)
+	frame.AnchorPoint = Vector2.new(0.5, 0.5)
+	frame.Position = UDim2.fromScale(0.5, 0.5)
+	frame.ZIndex = 10
+	local sizeConstraint = Instance.new("UISizeConstraint")
+	sizeConstraint.MaxSize = Vector2.new(320, 380)
+	sizeConstraint.MinSize = Vector2.new(280, 240)
+	sizeConstraint.Parent = frame
 	frame.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, 14)
