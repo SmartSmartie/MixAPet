@@ -115,6 +115,9 @@ Design implications already folded in: the Mixer stays deterministic with varian
 
 ## Recent activity
 
+- 2026-08-25 - PUBLISHED (placeId 116744109322195, private; verify the name - Studio shows German). Real DataStores verified live. Play-feedback fixes (z-index black boxes, billboard orientation, Pet Box feedback + auto-placement). Suite 68 green. Next: [[Tasks/Handoff - Gate test and primitive bodies]]. See [[Dev Logs/2026-08-25 - Play feedback fixes and gate prep]].
+- 2026-08-25 - Week 2's model-agnostic slice: session-locked data layer (UpdateAsync-only, tri-state load), persistent pets/coins, priced pedestals, wild-egg carry, Basic shop. Gate line held. See [[Dev Logs/2026-08-25 - Week 2 data layer and plot loop]].
+- 2026-08-25 - Week 1 shipped: Mixer grey-box playable start-to-mix (Cat+Frog -> Catfro live), batch A ported, 8-species data, assembler v0, funnel wired, 48 specs green. See [[Dev Logs/2026-08-25 - Week 1 Mixer grey-box]].
 - 2026-08-25 - [[Mix a Pet - Build Plan v1]] written; board reorganised to Week 1. Toolchain verified live end to end (local Claude Code ran SETUP.md, suite 9/9; Cowork session reached Studio via MCP and confirmed boot prints in Play).
 - 2026-08-25 - Toolchain decided (Rojo) and the repo skeleton written: project files, Registry boot, remote catalog, gated smoke suite, `SETUP.md`, `AGENTS.md`/`CLAUDE.md`. See [[Daily/2026-08-25]].
 - 2026-08-25 - Mined the Magic Mailroom vault and repo; 30 notes + 5 synthesis notes carried over; two new tasks (toolchain decision, module port). See [[Daily/2026-08-25]].

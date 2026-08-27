@@ -40,8 +40,10 @@ project: "[[Mix a Pet]]"
 	Last setup leftover (`git rm MixAPet.rbxm` done Aug 25 by OpenCode). [[Mix a Pet]]
 - [ ] 🔴 **Line up 5 testers (9-16, phones)**
 	Needed the day the grey-box is done. [[Run readability test with 5 testers]]
-- [ ] 🟡 **Check "Mix a Pet" name on roblox.com**
-	Only unverified checklist item. Fallbacks: Steal a Hybrid, Hatch a Hybrid. [[Check Mix a Pet name on roblox.com]]
+- [ ] 🔴 **Verify the published experience name is "Mix a Pet" (Studio shows GERMAN "Ein Haustier mischen")**
+	Published Aug 25, placeId 116744109322195. Check the Creator Dashboard source name; rename if a locale leaked in. [[Check Mix a Pet name on roblox.com]]
+- [ ] 🔴 **Next agent session: 3 primitive bodies (Frog/Bee/Dragon) + gate prep**
+	Start from the handoff, everything is in it. [[Tasks/Handoff - Gate test and primitive bodies]]
 
 ## In Progress
 
