@@ -16,6 +16,7 @@ local SPECS = {
 	"FunnelSpec",
 	"DataSpec",
 	"EconomySpec",
+	"PetAssemblerSpec",
 }
 
 return function(): boolean

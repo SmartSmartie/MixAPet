@@ -12,8 +12,15 @@ if ServerScriptService:GetAttribute("RunTests") ~= true then
 	return
 end
 
--- Let the Game script finish booting first.
-task.wait(1)
+-- Let the Game script finish booting first. Poll instead of a fixed wait:
+-- a 1s guess lost the race once when DataStore boot ran long, turning the
+-- SmokeSpec Registry check into a false red. 15s cap so a genuinely stuck
+-- boot still fails loudly in SmokeSpec.
+local Registry = require((ServerScriptService:WaitForChild("Game") :: Instance):WaitForChild("Registry"))
+local deadline = os.clock() + 15
+while not Registry.isStarted() and os.clock() < deadline do
+	task.wait(0.25)
+end
 
 local ok = require(script.Parent.RunAll)()
 if not ok then

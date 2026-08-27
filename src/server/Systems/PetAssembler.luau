@@ -9,9 +9,10 @@
 -- per-body accessory scale table, so any accessory fits any body and a swap
 -- is reparent-only.
 --
--- Week 1 ships TWO real bodies (Cat, Shark); the other six use the Blob
--- fallback so all 8 species still assemble. Semantic part names (body,
--- head, tail...) are the colour channel: palettes paint by name rule.
+-- FIVE real bodies (Cat, Shark, Frog, Bee, Dragon - the gate set); the
+-- other three use the Blob fallback so all 8 species still assemble.
+-- Semantic part names (body, head, tail...) are the colour channel:
+-- palettes paint by name rule.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -38,6 +39,9 @@ local SECONDARY_PARTS: { [string]: boolean } = { belly = true, face = true, nose
 local ACCESSORY_SCALE: { [string]: number } = {
 	Cat = 1.0,
 	Shark = 1.3,
+	Frog = 0.9,
+	Bee = 0.85,
+	Dragon = 1.25,
 	Blob = 1.0,
 }
 
@@ -122,6 +126,74 @@ local function buildSharkBody(): (Model, BasePart)
 	return model, body
 end
 
+local function buildFrogBody(): (Model, BasePart)
+	local model = Instance.new("Model")
+	-- Common = ONE silhouette feature: the squat, wide, low stance (the big
+	-- eye bulges are the FrogEyes signature accessory, not the body).
+	local body = newPart("body", Enum.PartType.Ball, Vector3.new(2.0, 1.1, 1.7))
+	body.CFrame = CFrame.new(0, 0.55, 0)
+	body.Parent = model
+	-- belly: pale throat/underside at the front (secondary palette by name)
+	local belly = newPart("belly", Enum.PartType.Ball, Vector3.new(1.3, 0.8, 1.0))
+	belly.CFrame = CFrame.new(0, 0.45, -0.5)
+	belly.Parent = model
+
+	addAttachment(body, "HeadTop", Vector3.new(0, 0.5, -0.45))
+	addAttachment(body, "Face", Vector3.new(0, 0.05, -0.85))
+	addAttachment(body, "Back", Vector3.new(0, 0.5, 0.35))
+	addAttachment(body, "Tail", Vector3.new(0, -0.1, 0.8))
+	return model, body
+end
+
+local function buildBeeBody(): (Model, BasePart)
+	local model = Instance.new("Model")
+	-- Uncommon = one-two features: round plump body (wings are the BeeWings
+	-- accessory) plus a stubby stinger.
+	local body = newPart("body", Enum.PartType.Ball, Vector3.new(1.5, 1.4, 2.0))
+	body.CFrame = CFrame.new(0, 0.8, 0)
+	body.Parent = model
+	-- belly: slightly wider dark band around the abdomen (secondary paint
+	-- pokes through the body ellipsoid and reads as the bee stripe)
+	local belly = newPart("belly", Enum.PartType.Ball, Vector3.new(1.55, 1.25, 0.7))
+	belly.CFrame = CFrame.new(0, 0.8, 0.45)
+	belly.Parent = model
+	-- tail: stinger wedge, thin end pointing down-back
+	local tail = newWedge("tail", Vector3.new(0.45, 0.6, 0.6))
+	tail.CFrame = CFrame.new(0, 0.7, 1.25) * CFrame.Angles(math.rad(180), 0, 0)
+	tail.Parent = model
+
+	addAttachment(body, "HeadTop", Vector3.new(0, 0.65, -0.6))
+	addAttachment(body, "Face", Vector3.new(0, 0.1, -0.95))
+	addAttachment(body, "Back", Vector3.new(0, 0.65, 0.1))
+	addAttachment(tail, "Tail", Vector3.new(0, 0.35, 0))
+	return model, body
+end
+
+local function buildDragonBody(): (Model, BasePart)
+	local model = Instance.new("Model")
+	-- Legendary = THREE features: wings + swept tail on the body, horns via
+	-- the DragonHorns accessory. Wings are ONE wide slab to hold the
+	-- 3-part body budget; the silhouette still reads "winged".
+	local body = newPart("body", Enum.PartType.Block, Vector3.new(1.6, 1.3, 2.8))
+	body.CFrame = CFrame.new(0, 0.85, 0)
+	body.Parent = model
+	local wings = newPart("wings", Enum.PartType.Block, Vector3.new(3.4, 0.2, 1.2))
+	wings.CFrame = CFrame.new(0, 1.7, 0.2) * CFrame.Angles(math.rad(-10), 0, 0)
+	wings.Parent = model
+	-- tail: wedge sweeping up-back past the wings
+	local tail = newWedge("tail", Vector3.new(0.5, 1.3, 1.3))
+	tail.CFrame = CFrame.new(0, 1.4, 1.9) * CFrame.Angles(math.rad(15), 0, 0)
+	tail.Parent = model
+
+	addAttachment(body, "HeadTop", Vector3.new(0, 0.65, -1.1))
+	addAttachment(body, "Face", Vector3.new(0, 0.2, -1.4))
+	-- Back sits ahead of the wing slab so a Back accessory (SharkFin,
+	-- BeeWings, GhostWisps) does not sink into the wings.
+	addAttachment(body, "Back", Vector3.new(0, 0.75, -0.4))
+	addAttachment(tail, "Tail", Vector3.new(0, 0.65, 0))
+	return model, body
+end
+
 -- Fallback until the six remaining bodies land in Week 3.
 local function buildBlobBody(): (Model, BasePart)
 	local model = Instance.new("Model")
@@ -142,13 +214,19 @@ end
 local BODY_BUILDERS: { [string]: () -> (Model, BasePart) } = {
 	Cat = buildCatBody,
 	Shark = buildSharkBody,
+	Frog = buildFrogBody,
+	Bee = buildBeeBody,
+	Dragon = buildDragonBody,
 }
+
+-- Exposed for the suite (which bodies are real) and the readability sweep.
+PetAssembler.BODY_BUILDERS = BODY_BUILDERS
 
 -- ============================================================================
 -- Accessories. 1-2 parts each; returned model's pivot sits ON the target
--- attachment. Week 1 ships the two signature accessories for the two real
--- bodies; the rest fall back to a simple crest so every hybrid still shows
--- BOTH parents on the silhouette.
+-- attachment. The five real bodies ship their signature accessories; the
+-- rest fall back to a simple crest so every hybrid still shows BOTH
+-- parents on the silhouette.
 -- ============================================================================
 
 local ACCESSORY_ATTACHMENT: { [string]: string } = {
@@ -180,6 +258,36 @@ local function buildSharkFin(): Model
 	return model
 end
 
+local function buildFrogEyes(): Model
+	local model = Instance.new("Model")
+	for i, x in { -0.32, 0.32 } do
+		local eye = newPart(`eye_{i}`, Enum.PartType.Ball, Vector3.new(0.55, 0.55, 0.55))
+		eye.CFrame = CFrame.new(x, 0.22, 0)
+		eye.Parent = model
+	end
+	return model
+end
+
+local function buildBeeWings(): Model
+	local model = Instance.new("Model")
+	for i, side in { -1, 1 } do
+		local wing = newPart(`wing_{i}`, Enum.PartType.Ball, Vector3.new(1.1, 0.15, 0.6))
+		wing.CFrame = CFrame.new(side * 0.55, 0.25, 0) * CFrame.Angles(0, 0, -side * math.rad(20))
+		wing.Parent = model
+	end
+	return model
+end
+
+local function buildDragonHorns(): Model
+	local model = Instance.new("Model")
+	for i, x in { -0.3, 0.3 } do
+		local horn = newWedge(`horn_{i}`, Vector3.new(0.3, 0.75, 0.4))
+		horn.CFrame = CFrame.new(x, 0.35, 0) * CFrame.Angles(math.rad(-20), math.rad(180), 0)
+		horn.Parent = model
+	end
+	return model
+end
+
 local function buildCrest(accessoryId: string): Model
 	local model = Instance.new("Model")
 	local crest = newPart("crest", Enum.PartType.Ball, Vector3.new(0.6, 0.6, 0.6))
@@ -192,6 +300,9 @@ end
 local ACCESSORY_BUILDERS: { [string]: () -> Model } = {
 	CatEars = buildCatEars,
 	SharkFin = buildSharkFin,
+	FrogEyes = buildFrogEyes,
+	BeeWings = buildBeeWings,
+	DragonHorns = buildDragonHorns,
 }
 
 -- ============================================================================
