@@ -39,6 +39,14 @@ return function(H)
 			H.equal(EconomyService.incomePerSecond(shiny, 2), 1.5)
 		end)
 
+		H.it("rateFor ranks pets exactly as the tick pays them", function()
+			H.equal(EconomyService.rateFor({ tier = "Rare", mutations = {} }), 25)
+			H.equal(EconomyService.rateFor({ tier = "Common", mutations = { "Golden" } }), 5)
+			-- A Golden Common (5/s) out-earns a plain Uncommon (5/s)? No -
+			-- equal; a Shiny Uncommon (7.5/s) beats both.
+			H.equal(EconomyService.rateFor({ tier = "Uncommon", mutations = { "Shiny" } }), 7.5)
+		end)
+
 		H.it("income scales ~x5 per tier as designed", function()
 			H.equal(GameConfig.INCOME_PER_SECOND_BY_TIER.Mythic, 3125)
 			H.equal(GameConfig.INCOME_PER_SECOND_BY_TIER.Rare, 25)

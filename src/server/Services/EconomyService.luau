@@ -19,23 +19,29 @@ local EconomyService = {}
 local deps: { [string]: any } = {}
 local ticking = false
 
--- Pure income math, exposed for the spec: coins per second for a pet list
--- given the unlocked pedestal count. Only pets ON an unlocked pedestal
--- earn; mutations multiply (multiplicatively when stacked - Golden Giant
--- Frozen = x30, design doc s6).
+-- One pet's earning rate: tier income x mutation multipliers
+-- (multiplicative when stacked - Golden Giant Frozen = x30, design s6).
+-- Pure and shared: PetService ranks pets with the SAME function the tick
+-- pays with, so placement and payout can never disagree.
+function EconomyService.rateFor(pet: any): number
+	local rate = GameConfig.INCOME_PER_SECOND_BY_TIER[pet.tier] or 0
+	for _, mutationId in (pet.mutations or {}) :: { string } do
+		local def = Mutations.DEFS[mutationId]
+		if def ~= nil then
+			rate *= def.multiplier
+		end
+	end
+	return rate
+end
+
+-- Coins per second for a pet list given the unlocked pedestal count. Only
+-- pets ON an unlocked pedestal earn.
 function EconomyService.incomePerSecond(pets: { any }, pedestalsUnlocked: number): number
 	local total = 0
 	for _, pet in pets do
 		local slot = pet.standSlot
 		if slot ~= nil and slot <= pedestalsUnlocked then
-			local rate = GameConfig.INCOME_PER_SECOND_BY_TIER[pet.tier] or 0
-			for _, mutationId in (pet.mutations or {}) :: { string } do
-				local def = Mutations.DEFS[mutationId]
-				if def ~= nil then
-					rate *= def.multiplier
-				end
-			end
-			total += rate
+			total += EconomyService.rateFor(pet)
 		end
 	end
 	return total

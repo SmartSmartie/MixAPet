@@ -144,6 +144,30 @@ function PetService:createPet(player: Player, spec: CreateSpec): (PetRecord?, bo
 		standSlot = slot,
 	}
 	table.insert(profile.pets, record)
+
+	-- Pads full: pedestals hold the BEST earners until the Week 4
+	-- inventory UI gives manual control. A new pet that out-earns the
+	-- worst pedestal pet displaces it into the Box.
+	if slot == nil then
+		local rateFor = deps.EconomyService.rateFor
+		local worst: PetRecord? = nil
+		for _, pet in profile.pets do
+			if pet.standSlot ~= nil and pet.id ~= record.id then
+				if worst == nil or rateFor(pet) < rateFor(worst) then
+					worst = pet
+				end
+			end
+		end
+		if worst ~= nil and rateFor(record) > rateFor(worst) then
+			record.standSlot = worst.standSlot
+			worst.standSlot = nil
+			local worstModel = modelsByPetId[(worst :: PetRecord).id]
+			if worstModel ~= nil then
+				worstModel:Destroy()
+				modelsByPetId[(worst :: PetRecord).id] = nil
+			end
+		end
+	end
 	spawnModel(userId, record)
 
 	local isNewForPlayer = profile.discovered[record.speciesId] == nil
@@ -169,14 +193,16 @@ function PetService:createPet(player: Player, spec: CreateSpec): (PetRecord?, bo
 	return record, isNewForPlayer
 end
 
--- Pulls Box pets onto free pedestals, oldest first. Called after a pedestal
--- purchase and after a mix result lands - NOT on consume, because the two
--- slots a mix frees must keep room for the incubating result.
+-- Pulls Box pets onto free pedestals, BEST earner first (same ranking the
+-- income tick pays by). Called after a pedestal purchase and after a mix
+-- result lands - NOT on consume, because the two slots a mix frees must
+-- keep room for the incubating result.
 function PetService:promoteFromBox(player: Player)
 	local profile = profileFor(player.UserId)
 	if profile == nil then
 		return
 	end
+	local rateFor = deps.EconomyService.rateFor
 	local promoted = false
 	while true do
 		local slot = freeStandSlot(profile)
@@ -186,8 +212,9 @@ function PetService:promoteFromBox(player: Player)
 		local boxPet: PetRecord? = nil
 		for _, pet in profile.pets do
 			if pet.standSlot == nil then
-				boxPet = pet
-				break
+				if boxPet == nil or rateFor(pet) > rateFor(boxPet) then
+					boxPet = pet
+				end
 			end
 		end
 		if boxPet == nil then
