@@ -20,6 +20,8 @@ ai-first: true
 
 # ADR-2026-08-27 - Commission the 8 base bodies
 
+> **AMENDED same day (2026-08-27):** Execution switched to **self-generated bodies via Claude Design / `generate_mesh`** - Yasin will generate the 8 bodies himself using [[Claude Design prompt pack - 8 base bodies and accessories]]. The full technical contract below still governs (untextured, semantic segmentation, budgets, attachments, tier silhouettes); the primitives remain the fallback and the post-art re-test still outranks the art. The commission option stays on the table if the generated set fails the "siblings" judgement - the budget stays reserved for the thumbnail either way.
+
 > **For future agent:** On 2026-08-27, after the readability gate passed on greybox-v1, Yasin chose to **commission the 8 base pet bodies** over self-made/generated meshes, refined primitives, or an asset pack. The agent recommended generated blobs (free, cadence-friendly); Yasin chose quality. The route works ONLY if the commission spec enforces the technical contract below - a beautiful body that arrives textured or unsegmented is unusable. Week 3 dev work is NOT blocked: the assembler is model-agnostic and primitives stay in place until delivery (a body swap is builder-table + attachment work only).
 
 ## Context

@@ -32,8 +32,8 @@ project: "[[Mix a Pet]]"
 
 ## This Week
 
-- [ ] 🔴 **Find the artist + get the quote (8 bodies + 8 accessories + per-body price for future species)**
-	Send the technical contract from the ADR as the commission spec; budget check after the thumbnail's first claim. [[ADR-2026-08-27 - Commission the 8 base bodies]]
+- [ ] 🔴 **Generate the 8 bodies + 8 accessories with Claude Design (Cat seed first, then chain)**
+	Use the prompt pack; judge each against REJECT-IF; commission stays the fallback if the set fails the siblings test. [[Claude Design prompt pack - 8 base bodies and accessories]]
 - [ ] 🔴 **Week 3 start: all 64 species + full Mixer + Index shell**
 	Gate freeze lifted; follow the build plan order. [[Mix a Pet - Build Plan v1]]
 - [ ] 🟡 **OfflineProduction port + Index shell v0** (the "after both jobs" items from the handoff)
