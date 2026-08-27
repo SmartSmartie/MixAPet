@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(Shared.Config.GameConfig)
+local Mutations = require(Shared.Data.Mutations)
 
 local TICK_SECONDS = 1
 
@@ -19,13 +20,22 @@ local deps: { [string]: any } = {}
 local ticking = false
 
 -- Pure income math, exposed for the spec: coins per second for a pet list
--- given the unlocked pedestal count. Only pets ON an unlocked pedestal earn.
+-- given the unlocked pedestal count. Only pets ON an unlocked pedestal
+-- earn; mutations multiply (multiplicatively when stacked - Golden Giant
+-- Frozen = x30, design doc s6).
 function EconomyService.incomePerSecond(pets: { any }, pedestalsUnlocked: number): number
 	local total = 0
 	for _, pet in pets do
 		local slot = pet.standSlot
 		if slot ~= nil and slot <= pedestalsUnlocked then
-			total += GameConfig.INCOME_PER_SECOND_BY_TIER[pet.tier] or 0
+			local rate = GameConfig.INCOME_PER_SECOND_BY_TIER[pet.tier] or 0
+			for _, mutationId in (pet.mutations or {}) :: { string } do
+				local def = Mutations.DEFS[mutationId]
+				if def ~= nil then
+					rate *= def.multiplier
+				end
+			end
+			total += rate
 		end
 	end
 	return total

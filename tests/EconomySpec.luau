@@ -31,6 +31,14 @@ return function(H)
 			H.equal(EconomyService.incomePerSecond(pets, 2), 0)
 		end)
 
+		H.it("mutations multiply income, multiplicatively when stacked", function()
+			-- Golden(5) x Giant(2) x Frozen(3) on a Common = 30/s (design s6)
+			local pets = { { standSlot = 1, tier = "Common", mutations = { "Golden", "Giant", "Frozen" } } }
+			H.equal(EconomyService.incomePerSecond(pets, 2), 30)
+			local shiny = { { standSlot = 1, tier = "Common", mutations = { "Shiny" } } }
+			H.equal(EconomyService.incomePerSecond(shiny, 2), 1.5)
+		end)
+
 		H.it("income scales ~x5 per tier as designed", function()
 			H.equal(GameConfig.INCOME_PER_SECOND_BY_TIER.Mythic, 3125)
 			H.equal(GameConfig.INCOME_PER_SECOND_BY_TIER.Rare, 25)
