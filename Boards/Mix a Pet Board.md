@@ -42,8 +42,8 @@ project: "[[Mix a Pet]]"
 	Needed the day the grey-box is done. [[Run readability test with 5 testers]]
 - [ ] 🔴 **Verify the published experience name is "Mix a Pet" (Studio shows GERMAN "Ein Haustier mischen")**
 	Published Aug 25, placeId 116744109322195. Check the Creator Dashboard source name; rename if a locale leaked in. [[Check Mix a Pet name on roblox.com]]
-- [ ] 🔴 **Next agent session: 3 primitive bodies (Frog/Bee/Dragon) + gate prep**
-	Start from the handoff, everything is in it. [[Tasks/Handoff - Gate test and primitive bodies]]
+- [ ] 🔴 **Gate run support (Job 2): wipe-profile path, funnel per tester, FTUE budgets, phone device-sim pass**
+	Job 1 (bodies) is done; only Job 2 remains in the handoff. [[Tasks/Handoff - Gate test and primitive bodies]]
 
 ## In Progress
 
@@ -56,6 +56,8 @@ project: "[[Mix a Pet]]"
 
 ## Done
 
+- [x] ~~🔴 **Three primitive bodies (Frog/Bee/Dragon) + signature accessories - Job 1 of the handoff**~~ ✅ Aug 25
+	Five real bodies now cover the gate set; 25-combo readability sweep judged in Edit; suite 76 green. [[Dev Logs/2026-08-25 - Five real gate bodies]]
 - [x] ~~🟡 **Week 2 (model-agnostic slice): data layer + plot loop + wild eggs + shop**~~ ✅ Aug 25
 	Session-locked profile layer (66 specs green), persistent pets/coins, priced pedestals, wild-egg carry, Basic shop with odds card. Gate-frozen work untouched (art, theft). [[Dev Logs/2026-08-25 - Week 2 data layer and plot loop]]
 - [x] ~~🔴 **Week 1: Mixer grey-box** (port batch A, species data, assembler v0 with 2 bodies, Mixer reveal, funnel)~~ ✅ Aug 25
