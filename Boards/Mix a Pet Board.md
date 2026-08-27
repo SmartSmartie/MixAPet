@@ -32,18 +32,16 @@ project: "[[Mix a Pet]]"
 
 ## This Week
 
-- [ ] 🔴 **Human phone Play of the grey-box** (picker click-through untested by automation)
-	Code side is done and pushed; see [[Dev Logs/2026-08-25 - Week 1 Mixer grey-box]]. [[Build Mixer prototype grey-box]]
-- [ ] 🔴 **Recruit 5 testers (9-16, phones) and book them for early Week 2**
-	[[Run readability test with 5 testers]]
+- [ ] 🔴 **Decide art route for the 8 base bodies** (UNBLOCKED by the gate pass)
+	Favour per-species silhouette strength: parent naming was 4/5 and Frog/Bee hybrids are smallest on phones. [[Decide art route for the 8 base bodies]]
+- [ ] 🔴 **Week 3 start: all 64 species + full Mixer + Index shell**
+	Gate freeze lifted; follow the build plan order. [[Mix a Pet - Build Plan v1]]
+- [ ] 🟡 **OfflineProduction port + Index shell v0** (the "after both jobs" items from the handoff)
+	[[Tasks/Handoff - Gate test and primitive bodies]]
 - [ ] 🟢 **Housekeeping: `/login` Claude Code CLI**
 	Last setup leftover (`git rm MixAPet.rbxm` done Aug 25 by OpenCode). [[Mix a Pet]]
-- [ ] 🔴 **Line up 5 testers (9-16, phones)**
-	Needed the day the grey-box is done. [[Run readability test with 5 testers]]
 - [ ] 🔴 **Verify the published experience name is "Mix a Pet" (Studio shows GERMAN "Ein Haustier mischen")**
 	Published Aug 25, placeId 116744109322195. Check the Creator Dashboard source name; rename if a locale leaked in. [[Check Mix a Pet name on roblox.com]]
-- [ ] 🔴 **Gate run support (Job 2): wipe-profile path, funnel per tester, FTUE budgets, phone device-sim pass**
-	Job 1 (bodies) is done; only Job 2 remains in the handoff. [[Tasks/Handoff - Gate test and primitive bodies]]
 
 ## In Progress
 
@@ -51,10 +49,15 @@ project: "[[Mix a Pet]]"
 
 ## Waiting On
 
-- [ ] 🟡 **Decide art route for the 8 base bodies**
-	Blocked on the grey-box readability test. [[Decide art route for the 8 base bodies]]
+- [ ] 🟡 **Post-art readability re-test (protocol requires ONE repeat) - capture funnel reports this time**
+	Blocked on the art pass. [[Run readability test with 5 testers]]
 
 ## Done
+
+- [x] ~~🔴 **READABILITY GATE - PASSED on layout greybox-v1**~~ ✅ Aug 27
+	5/5 second mix, 4/5 both parents, spontaneous mix question, rarer-parent probe positive. Freeze lifted. [[Gate result - readability test passed on layout greybox-v1]]
+- [x] ~~🔴 **Human phone Play of the grey-box + 5 testers recruited and run**~~ ✅ Aug 27
+	Absorbed into the gate run. [[Run readability test with 5 testers]]
 
 - [x] ~~🔴 **Three primitive bodies (Frog/Bee/Dragon) + signature accessories - Job 1 of the handoff**~~ ✅ Aug 25
 	Five real bodies now cover the gate set; 25-combo readability sweep judged in Edit; suite 76 green. [[Dev Logs/2026-08-25 - Five real gate bodies]]

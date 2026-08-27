@@ -1,13 +1,13 @@
 ---
 date: 2026-08-25
 created: 2026-08-25
-updated: 2026-08-25
+updated: 2026-08-27
 type: project
 tags:
   - project
   - roblox
   - game-design
-status: planning
+status: active
 job: Personal
 repo: "C:\\Users\\yasin\\PycharmProjects\\MixAPet"
 platform: Roblox
@@ -16,8 +16,12 @@ budget: under 5,000 Robux
 timeline:
   - fact: "status: planning - design locked (v2), prototype not started"
     from: 2026-08-25
-    until: present
+    until: 2026-08-27
     learned: 2026-08-25
+  - fact: "status: active - readability gate PASSED on greybox-v1, freeze lifted, Week 3 unblocked"
+    from: 2026-08-27
+    until: present
+    learned: 2026-08-27
 related_projects:
   - "[[Magic Mailroom]]"
 related_people: []
@@ -33,10 +37,11 @@ ai-first: true
 
 > **For future agent:** Mix a Pet is Yasin's solo Roblox game project, chosen on 2026-08-25 as the winner of a structured "viral Roblox game idea" process run twice independently (scores 85 and 86 / 95). It is a hatch-and-collect tycoon where any two pets put in a **Mixer** produce a deterministic new hybrid species (Cat + Shark = Shargon) that inherits both parents' mutations; only incubating eggs can be stolen, never pets. The full design lives in [[Mix a Pet - Design Document v2]]; this note holds status, decisions, scope and next steps. Nothing has been built yet as of 2026-08-25.
 
-## Status (as of 2026-08-25)
+## Status (as of 2026-08-27)
 
-- **Phase:** design locked (v2); toolchain LIVE 2026-08-25 (Rojo serve + Studio + both agents + Cowork via MCP; suite 9/9 green - see [[Dev Logs/2026-08-25 - Rojo toolchain setup and first sync]]); Week 1 of [[Mix a Pet - Build Plan v1]] begins: the Mixer grey-box
-- **Next gate:** the Mixer-reveal prototype must pass the readability test (see [[Build Mixer prototype grey-box]] and [[Run readability test with 5 testers]]) before any theft code is written
+- **Phase:** GATE PASSED on layout greybox-v1 (2026-08-27) - the readability bet is validated; Weeks 1-2 + the five real gate bodies are shipped (suite 76 green). Week 3 of [[Mix a Pet - Build Plan v1]] is unblocked: all 64 species, full Mixer, Index.
+- **Gate freeze LIFTED:** art route, egg-theft code and hybrid-identity UI may now be built - [[Gate result - readability test passed on layout greybox-v1]]. The readability test repeats ONCE post-art (funnel reports must be captured that time).
+- **Next decision:** [[Decide art route for the 8 base bodies]] (favour per-species silhouette strength; parent naming was 4/5, and Frog/Bee hybrids are the smallest on phones).
 - **No launch date** - replaced by a stop rule: MVP is "done" when the 39-day list is checked off and the prototype gate has passed; a 2-week quiet soft launch measured against the KPI table then decides polish vs content
 - **Published design doc (HTML):** https://claude.ai/code/artifact/008c428e-eaea-46c9-8055-e217e3d52001 (private artifact, redeployed as v2.4 on 2026-08-25)
 
@@ -85,8 +90,9 @@ All decided 2026-08-25 in conversation with Claude; rationale in the linked ADRs
 - [ ] **git remote + first push**; move stray `MixAPet.rbxm` from the repo root; `/login` the Claude Code CLI
 - [ ] Port reusable modules once the toolchain is decided -> [[Port reusable modules from Magic Mailroom]]
 - [ ] Name check: search roblox.com directly for "Mix a Pet" before publishing the place (only unverified checklist item). Fallbacks: "Steal a Hybrid", "Hatch a Hybrid". Avoid "Steal a Pet" (BIG Games) and "Build a Pet" - both exist (as of 2026-08-25). -> [[Check Mix a Pet name on roblox.com]]
-- [ ] Line up 5 testers aged 9-16 with phones -> [[Run readability test with 5 testers]]
-- [ ] Decide art route after the grey-box -> [[Decide art route for the 8 base bodies]]
+- [x] Readability gate run and PASSED on greybox-v1 (2026-08-27) -> [[Gate result - readability test passed on layout greybox-v1]]
+- [ ] Decide art route (UNBLOCKED by the gate pass) -> [[Decide art route for the 8 base bodies]]
+- [ ] Post-art readability re-test, WITH funnel reports captured -> [[Run readability test with 5 testers]]
 
 ## Market context (as of 2026-08-24, verify before reuse)
 
@@ -115,6 +121,8 @@ Design implications already folded in: the Mixer stays deterministic with varian
 
 ## Recent activity
 
+- 2026-08-27 - **GATE PASSED on layout greybox-v1**: 5/5 second mix unprompted, 4/5 named both parents, spontaneous mix question, rarer-parent probe positive. Freeze lifted (art route, theft, hybrid-identity UI). Funnel reports not captured - owed post-art. [[Gate result - readability test passed on layout greybox-v1]]
+- 2026-08-25 - Five real gate bodies (Frog/Bee/Dragon + accessories), 25-combo readability sweep, PetAssemblerSpec, suite 76 green. See [[Dev Logs/2026-08-25 - Five real gate bodies]].
 - 2026-08-25 - PUBLISHED (placeId 116744109322195, private; verify the name - Studio shows German). Real DataStores verified live. Play-feedback fixes (z-index black boxes, billboard orientation, Pet Box feedback + auto-placement). Suite 68 green. Next: [[Tasks/Handoff - Gate test and primitive bodies]]. See [[Dev Logs/2026-08-25 - Play feedback fixes and gate prep]].
 - 2026-08-25 - Week 2's model-agnostic slice: session-locked data layer (UpdateAsync-only, tri-state load), persistent pets/coins, priced pedestals, wild-egg carry, Basic shop. Gate line held. See [[Dev Logs/2026-08-25 - Week 2 data layer and plot loop]].
 - 2026-08-25 - Week 1 shipped: Mixer grey-box playable start-to-mix (Cat+Frog -> Catfro live), batch A ported, 8-species data, assembler v0, funnel wired, 48 specs green. See [[Dev Logs/2026-08-25 - Week 1 Mixer grey-box]].

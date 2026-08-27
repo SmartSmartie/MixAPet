@@ -7,11 +7,13 @@ tags:
   - roblox
   - mix-a-pet
 project: "[[Mix a Pet]]"
-status: active
+status: done
 ai-first: true
 ---
 
 # Handoff - Gate test and primitive bodies
+
+> **DONE 2026-08-27:** Job 1 shipped 2026-08-25 ([[Dev Logs/2026-08-25 - Five real gate bodies]], suite 76 green). Job 2's gate run happened and **PASSED on layout greybox-v1** - see [[Gate result - readability test passed on layout greybox-v1]] (funnel reports were not captured; owed at the post-art re-test). The gate freeze is lifted; next is the "After both jobs" section plus [[Decide art route for the 8 base bodies]].
 
 > **For future agent:** Start-here note for the next session. Two jobs, in order: (1) build 3 more Studio-primitive pet bodies so the readability gate tests the design instead of my Blob placeholder, (2) support the gate run itself. Read `AGENTS.md` first; the standing rules (repo is source of truth, suite green, ship visible, CAPS commits, dev log) all apply. Current state: Week 1 + Week 2's model-agnostic slice are DONE and pushed (see [[Dev Logs/2026-08-25 - Week 2 data layer and plot loop]] and the fix entries after it in [[Logs/2026-08-25]]). Suite: 68 assertions ALL GREEN. The gate line holds: NO final-art route, NO theft code, NO hybrid-identity UI until the gate passes.
 

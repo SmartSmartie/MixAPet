@@ -5,7 +5,7 @@ tags:
   - task
   - roblox
   - playtest
-status: in-progress
+status: done
 project: "[[Mix a Pet]]"
 job: Personal
 requested_by: Yasin
@@ -38,4 +38,6 @@ ai-first: true
 
 ## Results
 
-- TBD - not run yet (as of 2026-08-25)
+- **PASSED on layout greybox-v1, 2026-08-27** - 5/5 second mix unprompted within 60 s; 4/5 named both parents of the five staged hybrids (Shargon, Frocat, Beegon, Sharfrog, Dracat); spontaneous "what if I mix X with Y" occurred; the Common x Epic probe leaned to the rarer parent as designed. Full record: [[Gate result - readability test passed on layout greybox-v1]].
+- Gap: per-tester funnel reports were not captured - capture them in the post-art re-test.
+- Still owed by protocol: ONE repeat after the art pass.
