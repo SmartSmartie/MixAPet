@@ -5,7 +5,7 @@ tags:
   - task
   - roblox
   - art
-status: waiting
+status: done
 project: "[[Mix a Pet]]"
 job: Personal
 requested_by: Yasin
@@ -33,4 +33,6 @@ ai-first: true
 
 ## Decision
 
-- TBD - waiting on [[Run readability test with 5 testers]]
+- **DECIDED 2026-08-27: Commission the 8 bodies** (+ the 8 signature accessories) from one artist, under the hard technical contract in [[ADR-2026-08-27 - Commission the 8 base bodies]] (no textures, semantic part segmentation, budgets, attachment landmarks, source files included, per-additional-body quote up front).
+- Context: the gate passed on primitives ([[Gate result - readability test passed on layout greybox-v1]]), so primitives remain the interim state and the fallback; Week 3 dev is not blocked.
+- Next concrete step: find/select the artist and get the quote (8 bodies + 8 accessories + per-body price for future species), checked against the <5K Robux budget after the thumbnail's first claim.

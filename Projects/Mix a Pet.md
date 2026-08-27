@@ -41,7 +41,7 @@ ai-first: true
 
 - **Phase:** GATE PASSED on layout greybox-v1 (2026-08-27) - the readability bet is validated; Weeks 1-2 + the five real gate bodies are shipped (suite 76 green). Week 3 of [[Mix a Pet - Build Plan v1]] is unblocked: all 64 species, full Mixer, Index.
 - **Gate freeze LIFTED:** art route, egg-theft code and hybrid-identity UI may now be built - [[Gate result - readability test passed on layout greybox-v1]]. The readability test repeats ONCE post-art (funnel reports must be captured that time).
-- **Next decision:** [[Decide art route for the 8 base bodies]] (favour per-species silhouette strength; parent naming was 4/5, and Frog/Bee hybrids are the smallest on phones).
+- **Art route DECIDED (2026-08-27): commission** - [[ADR-2026-08-27 - Commission the 8 base bodies]]. Primitives stay interim + fallback; Week 3 dev proceeds unblocked. Next: artist selection + quote.
 - **No launch date** - replaced by a stop rule: MVP is "done" when the 39-day list is checked off and the prototype gate has passed; a 2-week quiet soft launch measured against the KPI table then decides polish vs content
 - **Published design doc (HTML):** https://claude.ai/code/artifact/008c428e-eaea-46c9-8055-e217e3d52001 (private artifact, redeployed as v2.4 on 2026-08-25)
 
@@ -82,6 +82,7 @@ All decided 2026-08-25 in conversation with Claude; rationale in the linked ADRs
 | 2026-08-25 | No launch date; stop rule + 2-week soft launch instead | Design doc s10 |
 | 2026-08-25 | Art route (self-made blob bodies vs asset pack vs commission) deferred until after the grey-box test | Design doc s10 |
 | 2026-08-25 | **Rojo, one-way sync; the repo is the source of truth**; Rokit-pinned toolchain; `dev.project.json` carries the gated test suite; agents follow `AGENTS.md`/`CLAUDE.md` | [[ADR-2026-08-25 - Rojo one-way sync, the repo is the source of truth]] |
+| 2026-08-27 | **Commission the 8 base bodies + 8 accessories** (one artist, hard technical contract: untextured, semantically segmented, budgets, attachment landmarks, source files); primitives stay as interim + fallback; post-art re-test outranks the art | [[ADR-2026-08-27 - Commission the 8 base bodies]] |
 
 ## Open items
 
@@ -91,7 +92,8 @@ All decided 2026-08-25 in conversation with Claude; rationale in the linked ADRs
 - [ ] Port reusable modules once the toolchain is decided -> [[Port reusable modules from Magic Mailroom]]
 - [ ] Name check: search roblox.com directly for "Mix a Pet" before publishing the place (only unverified checklist item). Fallbacks: "Steal a Hybrid", "Hatch a Hybrid". Avoid "Steal a Pet" (BIG Games) and "Build a Pet" - both exist (as of 2026-08-25). -> [[Check Mix a Pet name on roblox.com]]
 - [x] Readability gate run and PASSED on greybox-v1 (2026-08-27) -> [[Gate result - readability test passed on layout greybox-v1]]
-- [ ] Decide art route (UNBLOCKED by the gate pass) -> [[Decide art route for the 8 base bodies]]
+- [x] Art route decided 2026-08-27: COMMISSION -> [[ADR-2026-08-27 - Commission the 8 base bodies]]
+- [ ] Find the artist, get the quote (8 bodies + 8 accessories + per-body price), check against budget after thumbnail first claim
 - [ ] Post-art readability re-test, WITH funnel reports captured -> [[Run readability test with 5 testers]]
 
 ## Market context (as of 2026-08-24, verify before reuse)

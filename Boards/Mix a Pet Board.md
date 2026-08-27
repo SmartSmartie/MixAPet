@@ -32,8 +32,8 @@ project: "[[Mix a Pet]]"
 
 ## This Week
 
-- [ ] 🔴 **Decide art route for the 8 base bodies** (UNBLOCKED by the gate pass)
-	Favour per-species silhouette strength: parent naming was 4/5 and Frog/Bee hybrids are smallest on phones. [[Decide art route for the 8 base bodies]]
+- [ ] 🔴 **Find the artist + get the quote (8 bodies + 8 accessories + per-body price for future species)**
+	Send the technical contract from the ADR as the commission spec; budget check after the thumbnail's first claim. [[ADR-2026-08-27 - Commission the 8 base bodies]]
 - [ ] 🔴 **Week 3 start: all 64 species + full Mixer + Index shell**
 	Gate freeze lifted; follow the build plan order. [[Mix a Pet - Build Plan v1]]
 - [ ] 🟡 **OfflineProduction port + Index shell v0** (the "after both jobs" items from the handoff)
@@ -54,6 +54,8 @@ project: "[[Mix a Pet]]"
 
 ## Done
 
+- [x] ~~🔴 **Decide art route for the 8 base bodies: COMMISSION**~~ ✅ Aug 27
+	One artist, hard technical contract, primitives as fallback, re-test outranks the art. [[ADR-2026-08-27 - Commission the 8 base bodies]]
 - [x] ~~🔴 **READABILITY GATE - PASSED on layout greybox-v1**~~ ✅ Aug 27
 	5/5 second mix, 4/5 both parents, spontaneous mix question, rarer-parent probe positive. Freeze lifted. [[Gate result - readability test passed on layout greybox-v1]]
 - [x] ~~🔴 **Human phone Play of the grey-box + 5 testers recruited and run**~~ ✅ Aug 27
