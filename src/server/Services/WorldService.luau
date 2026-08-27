@@ -150,9 +150,10 @@ local function buildArea(index: number, parent: Instance): Area
 	for _, pad in { eggPad :: BasePart, mixerPod :: BasePart, shopPad :: BasePart } do
 		local gui = Instance.new("BillboardGui")
 		gui.Size = UDim2.fromScale(10, 2.6)
-		-- The Mixer pod is a 4-stud-radius cylinder; a +4 sign sat half
-		-- inside it. Flat pads get headroom too.
-		gui.StudsOffsetWorldSpace = Vector3.new(0, if pad == mixerPod then 7 else 5.5, 0)
+		-- StudsOffset (camera space): the Mixer pod is a rotated cylinder,
+		-- so a WorldSpace offset walks sideways with the part's orientation
+		-- instead of up (same trap as the pedestal price tags).
+		gui.StudsOffset = Vector3.new(0, if pad == mixerPod then 7 else 5.5, 0)
 		gui.MaxDistance = 60
 		local label = Instance.new("TextLabel")
 		label.Size = UDim2.fromScale(1, 1)
@@ -209,9 +210,11 @@ function WorldService.restylePedestals(area: Area, pedestalsUnlocked: number)
 			local gui = Instance.new("BillboardGui")
 			gui.Name = "PriceTag"
 			gui.Size = UDim2.fromScale(4, 1)
-			-- Well clear of the disc and any pet standing on it (tags at 2.2
-			-- read as "in the ground" from a phone camera angle).
-			gui.StudsOffsetWorldSpace = Vector3.new(0, 5, 0)
+			-- StudsOffset, NOT StudsOffsetWorldSpace: the discs are cylinders
+			-- rotated 90 deg, and the WorldSpace offset follows the adornee's
+			-- orientation - "+5 up" became "5 studs sideways at ground level"
+			-- (Yasin's play report). Camera-space +Y is always screen-up.
+			gui.StudsOffset = Vector3.new(0, 5, 0)
 			gui.MaxDistance = 50
 			local label = Instance.new("TextLabel")
 			label.Name = "Label"
