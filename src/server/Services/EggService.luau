@@ -121,6 +121,7 @@ local function hatch(player: Player, odds: { EggOdds.OddsEntry })
 		tier = record.tier,
 		mutations = record.mutations,
 		isNewSpecies = false,
+		inBox = record.standSlot == nil,
 	})
 end
 

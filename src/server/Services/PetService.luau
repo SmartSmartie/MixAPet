@@ -169,6 +169,40 @@ function PetService:createPet(player: Player, spec: CreateSpec): (PetRecord?, bo
 	return record, isNewForPlayer
 end
 
+-- Pulls Box pets onto free pedestals, oldest first. Called after a pedestal
+-- purchase and after a mix result lands - NOT on consume, because the two
+-- slots a mix frees must keep room for the incubating result.
+function PetService:promoteFromBox(player: Player)
+	local profile = profileFor(player.UserId)
+	if profile == nil then
+		return
+	end
+	local promoted = false
+	while true do
+		local slot = freeStandSlot(profile)
+		if slot == nil then
+			break
+		end
+		local boxPet: PetRecord? = nil
+		for _, pet in profile.pets do
+			if pet.standSlot == nil then
+				boxPet = pet
+				break
+			end
+		end
+		if boxPet == nil then
+			break
+		end
+		boxPet.standSlot = slot
+		spawnModel(player.UserId, boxPet)
+		promoted = true
+	end
+	if promoted then
+		deps.DataService:markDirty(player.UserId)
+		self:syncTo(player)
+	end
+end
+
 function PetService:consumePet(player: Player, petId: string): boolean
 	local profile = profileFor(player.UserId)
 	if profile == nil then

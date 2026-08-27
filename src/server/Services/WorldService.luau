@@ -321,6 +321,12 @@ function WorldService:Start(_registryDeps: { [string]: any })
 		profile.pedestalsUnlocked = slot
 		data:markDirty(player.UserId)
 		WorldService.restylePedestals(area, slot)
+		-- A Box pet takes the new pedestal immediately - buying a pad must
+		-- visibly DO something, or boxed pets read as lost (play report).
+		local pets = deps.PetService
+		if pets ~= nil then
+			pets:promoteFromBox(player)
+		end
 		local analytics = deps.AnalyticsService
 		if analytics ~= nil then
 			analytics:track("pedestal_bought", { userId = player.UserId, slot = slot, price = price })

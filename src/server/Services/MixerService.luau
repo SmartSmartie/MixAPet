@@ -86,7 +86,11 @@ local function finishMix(player: Player, parentA: any, parentB: any)
 		tier = record.tier,
 		mutations = record.mutations,
 		isNewSpecies = recipe.isNewSpecies,
+		inBox = record.standSlot == nil,
 	})
+	-- The mix consumed two pedestal pets and returned one: give the freed
+	-- slot to a Box pet now that the result has claimed its own.
+	pets:promoteFromBox(player)
 end
 
 -- The parent minis on the shell: the readability cue the gate measures.
