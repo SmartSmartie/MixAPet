@@ -70,7 +70,13 @@ end
 -- Reveal card (shake/crack/burst live on the egg; the card is the payoff)
 -- ============================================================================
 
-local function showReveal(payload: { displayName: string, tier: string, mutations: { string }, isNewSpecies: boolean })
+local function showReveal(payload: {
+	displayName: string,
+	tier: string,
+	mutations: { string },
+	isNewSpecies: boolean,
+	inBox: boolean?,
+})
 	if revealFrame ~= nil then
 		revealFrame:Destroy()
 		revealFrame = nil
@@ -103,8 +109,13 @@ local function showReveal(payload: { displayName: string, tier: string, mutation
 	if payload.isNewSpecies then
 		mutationText = "★ NEW SPECIES " .. mutationText
 	end
+	if payload.inBox then
+		-- Without this line a boxed hatch reads as the pet vanishing.
+		mutationText = mutationText .. (if mutationText ~= "" then "  " else "") .. "→ Pet Box (buy a pad!)"
+	end
 	if mutationText ~= "" then
-		makeText(card, UDim2.fromScale(1, 0.2), UDim2.fromScale(0, 0.74), mutationText, Color3.fromRGB(180, 240, 180))
+		local color = if payload.inBox then Color3.fromRGB(255, 200, 120) else Color3.fromRGB(180, 240, 180)
+		makeText(card, UDim2.fromScale(1, 0.2), UDim2.fromScale(0, 0.74), mutationText, color)
 	end
 
 	card.Parent = screen
@@ -300,10 +311,34 @@ function GreyboxUI.start()
 	end
 	refreshCoins()
 	player:GetAttributeChangedSignal("Coins"):Connect(refreshCoins)
-	coinsLabel.Parent = screen;
+	coinsLabel.Parent = screen
+
+	-- Pet Box counter: only visible while something is boxed.
+	local boxLabel = Instance.new("TextLabel")
+	boxLabel.Size = UDim2.fromOffset(160, 30)
+	boxLabel.Position = UDim2.fromOffset(12, 56)
+	boxLabel.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
+	boxLabel.BackgroundTransparency = 0.2
+	boxLabel.Font = Enum.Font.FredokaOne
+	boxLabel.TextScaled = true
+	boxLabel.TextColor3 = Color3.fromRGB(255, 200, 120)
+	boxLabel.TextStrokeTransparency = 0.2
+	boxLabel.Visible = false
+	local boxCorner = Instance.new("UICorner")
+	boxCorner.CornerRadius = UDim.new(0, 10)
+	boxCorner.Parent = boxLabel
+	boxLabel.Parent = screen;
 
 	(RemoteDefinitions.getRemote("PetSync") :: RemoteEvent).OnClientEvent:Connect(function(payload: { PetEntry })
 		pets = payload
+		local boxed = 0
+		for _, pet in pets do
+			if pet.inBox then
+				boxed += 1
+			end
+		end
+		boxLabel.Text = `Box: {boxed}`
+		boxLabel.Visible = boxed > 0
 	end);
 	(RemoteDefinitions.getRemote("HatchReveal") :: RemoteEvent).OnClientEvent:Connect(showReveal);
 	(RemoteDefinitions.getRemote("Toast") :: RemoteEvent).OnClientEvent:Connect(GreyboxUI.toast);
