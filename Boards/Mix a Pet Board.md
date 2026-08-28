@@ -32,8 +32,12 @@ project: "[[Mix a Pet]]"
 
 ## This Week
 
-- [ ] 🔴 **Generate the 8 bodies + 8 accessories with Claude Design (Cat seed first, then chain)**
-	Use the prompt pack; judge each against REJECT-IF; commission stays the fallback if the set fails the siblings test. [[Claude Design prompt pack - 8 base bodies and accessories]]
+- [ ] 🔴 **Generate the 8 signature accessories with Claude Design (bodies are DONE)**
+	Prompt pack table; expect thin-blade repairs; wings/horns carry species identity. [[Claude Design prompt pack - 8 base bodies and accessories]]
+- [ ] 🔴 **Yasin: Ctrl+S the place + export the 8 masters to assets/models/*.rbxm and commit**
+	Right-click each under ServerStorage.Assets.Models -> Save to File. [[Dev Logs/2026-08-27 - Eight mesh bodies generated and wired]]
+- [ ] 🟡 **Verify DataStore link: MEMORY STORE ACTIVE reappeared in Play from MixAPet.rbxl**
+	Check the file is linked to the published place; verify persistence before the next playtest. [[Dev Logs/2026-08-27 - Eight mesh bodies generated and wired]]
 - [ ] 🔴 **Week 3 start: all 64 species + full Mixer + Index shell**
 	Gate freeze lifted; follow the build plan order. [[Mix a Pet - Build Plan v1]]
 - [ ] 🟡 **OfflineProduction port + Index shell v0** (the "after both jobs" items from the handoff)
