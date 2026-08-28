@@ -42,6 +42,9 @@ local ACCESSORY_SCALE: { [string]: number } = {
 	Frog = 0.9,
 	Bee = 0.85,
 	Dragon = 1.25,
+	Mushroom = 0.95,
+	Robot = 1.0,
+	Ghost = 1.0,
 	Blob = 1.0,
 }
 
@@ -223,6 +226,45 @@ local BODY_BUILDERS: { [string]: () -> (Model, BasePart) } = {
 PetAssembler.BODY_BUILDERS = BODY_BUILDERS
 
 -- ============================================================================
+-- Mesh masters (generated bodies). Studio-authored artifacts: masters live
+-- in ServerStorage.Assets.Models inside the place (and as committed .rbxm
+-- files under assets/models/). A master must carry MeshParts named by the
+-- semantic paint rule, the 4 shared attachments, and PrimaryPart = body.
+-- Resolution order in assemble(): mesh master -> primitive builder -> Blob.
+-- ============================================================================
+
+local ServerStorage = game:GetService("ServerStorage")
+
+local function findMeshMaster(speciesId: string): Model?
+	local assets = ServerStorage:FindFirstChild("Assets")
+	local masters = if assets ~= nil then assets:FindFirstChild("Models") else nil
+	local master = if masters ~= nil then masters:FindFirstChild(speciesId) else nil
+	if master ~= nil and master:IsA("Model") and master:FindFirstChild("body") then
+		return master
+	end
+	return nil
+end
+
+local function buildMeshBody(speciesId: string): (Model?, BasePart?)
+	local master = findMeshMaster(speciesId)
+	if master == nil then
+		return nil, nil
+	end
+	local clone = master:Clone()
+	local root = clone:FindFirstChild("body") :: BasePart
+	clone.PrimaryPart = root
+	-- Masters sit wherever they were authored; re-seat at origin, resting on y=0.
+	local cf, size = clone:GetBoundingBox()
+	local bottom = cf.Position.Y - size.Y / 2
+	clone:PivotTo(clone:GetPivot() - Vector3.new(cf.Position.X, bottom, cf.Position.Z))
+	return clone, root
+end
+
+PetAssembler.hasMeshBody = function(speciesId: string): boolean
+	return findMeshMaster(speciesId) ~= nil
+end
+
+-- ============================================================================
 -- Accessories. 1-2 parts each; returned model's pivot sits ON the target
 -- attachment. The five real bodies ship their signature accessories; the
 -- rest fall back to a simple crest so every hybrid still shows BOTH
@@ -352,10 +394,14 @@ end
 -- ============================================================================
 
 function PetAssembler.assemble(spec: AssembleSpec): Model
-	local builder = BODY_BUILDERS[spec.bodySpeciesId]
 	local model: Model, root: BasePart
 	local bodyKind: string
-	if builder ~= nil then
+	local meshModel, meshRoot = buildMeshBody(spec.bodySpeciesId)
+	local builder = BODY_BUILDERS[spec.bodySpeciesId]
+	if meshModel ~= nil and meshRoot ~= nil then
+		model, root = meshModel, meshRoot
+		bodyKind = spec.bodySpeciesId
+	elseif builder ~= nil then
 		model, root = builder()
 		bodyKind = spec.bodySpeciesId
 	else
